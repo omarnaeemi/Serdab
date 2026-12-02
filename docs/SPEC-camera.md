@@ -25,10 +25,10 @@ Landscape (#7) shows about 17 rows of tiles. In a digging game the interesting p
 ## 3. Zoom-out
 - A button (and pinch on touch) toggles between normal view and a zoomed-out view.
 - Pixel art must stay crisp, so zoom uses whole-number steps only: normal (1.0) and zoomed out (0.5). No in-between values, which make pixels shimmer.
-- Open technical question, decide when building: with the current stretch mode ("viewport", #6), zooming out to 0.5 drops every other art pixel and loses detail. Options:
-  - A. Switch stretch mode to "canvas_items" with integer scale and pixel snapping, so 0.5 zoom maps one art pixel to one screen pixel on 2x and higher devices.
-  - B. Make the zoomed-out view a simplified "survey map" that draws each tile as a small flat color block instead of its full sprite.
-  - B is safer on low-resolution phones and reads more clearly at a glance. A looks nicer on high-resolution phones.
+- Chosen approach (DECISIONS #10): option A, full sprites at half size.
+  - Stretch mode is "canvas_items" with integer scale and 2D pixel snapping, so at 0.5 zoom one art pixel maps to one screen pixel on devices scaled 2x or more.
+  - On devices scaled 1x (low-resolution phones), zoom-out still works but drops detail. Accepted.
+  - Rejected: option B, a simplified survey map with flat color blocks.
 - Gameplay while zoomed out: movement allowed, digging disabled, so it is a planning view, not a way to play at a smaller scale.
 
 ## Out of scope
